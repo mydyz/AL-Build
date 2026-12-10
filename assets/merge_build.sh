@@ -212,7 +212,7 @@ DOWNLOAD_MOD_MENU() {
 DOWNLOAD_APK() {
     if [ "${BUILD_TYPE}" = "XAPK" ]; then
         echo "通过 apkeep 下载 XAPK..."
-        "${DOWNLOAD_DIR}/apkeep" -a "${GAME_BUNDLE_ID}" "${DOWNLOAD_DIR}/" || exit 1
+        "${DOWNLOAD_DIR}/apkeep" -a "${GAME_BUNDLE_ID}" "${DOWNLOAD_DIR}/" -d apk-pure -o 'acknowledge_dangers=true' || exit 1
         unzip -o "${DOWNLOAD_DIR}/${GAME_BUNDLE_ID}.xapk" -d "${DOWNLOAD_DIR}/${GAME_BUNDLE_ID}" || exit 1
         mv "${DOWNLOAD_DIR}/${GAME_BUNDLE_ID}/${GAME_BUNDLE_ID}.apk" "${APK_FILE}"
         rm -f "${DOWNLOAD_DIR}/${GAME_BUNDLE_ID}.xapk"
